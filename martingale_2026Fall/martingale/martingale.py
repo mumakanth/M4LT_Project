@@ -69,11 +69,17 @@ def test_code():
     print(get_spin_result(win_prob))  # test the roulette spin  
     		  	   		 		  		  		  		    	 		 		   		 		  
     # add your code here to implement the experiments  		  	   		 		  		  		  		    	 		 		   		 		  
-    
+    experiment_1_part_1(win_prob)
+    experiment_1_part_2(win_prob)  		  		
+
+def experiment_1_part_1(win_prob):
     t = 0
     f = 0
     episodes =0
+    
     plt.figure()
+    x_axis = np.arange(1, 1001)
+    
     while(episodes < 10):
         # Set the successive bet and episode winnings to 0 for the start of each episode.
         successive_bets = 0
@@ -82,7 +88,6 @@ def test_code():
         #Set the bet amount to 1 at the start of each episode.
         bet_amount = 1
 
-        x_axis = np.array([])
         y_axis = np.array([])
         
         # Loop runs till successive bets gets to 1000.
@@ -103,7 +108,6 @@ def test_code():
             successive_bets += 1
             
             # Add the data points into the array. 
-            x_axis = np.append(x_axis, successive_bets)
             y_axis = np.append(y_axis, episode_winnings)
             
         # Increase the episodes by 1 after each episode.   
@@ -119,7 +123,53 @@ def test_code():
     plt.ylabel("Total Episode Winnings")
     plt.title("Total Episode Wins vs Number of Successive Bets for 10 Episodes")
     plt.legend()
-    plt.show()  		  		  		    	 		 		   		 		  
-  		  	   		 		  		  		  		    	 		 		   		 		  
+    plt.show()     		
+    
+def experiment_1_part_2(win_prob):
+    episodes =0
+    plt.figure()
+    x_axis = np.arange(1, 1001)
+    matrix = np.array([])
+    while(episodes < 1000):
+        # Set the successive bet and episode winnings to 0 for the start of each episode.
+        successive_bets = 0
+        episode_winnings = 0
+        
+        #Set the bet amount to 1 at the start of each episode.
+        bet_amount = 1
+
+        y_axis = np.array([])
+        
+        # Loop runs till successive bets gets to 1000.
+        while(successive_bets < 1000):
+            
+            # Loop runs when the winnings is less then 80.
+            if(episode_winnings < 80):
+                # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
+                if(get_spin_result(win_prob)):
+                    episode_winnings += bet_amount
+                else:
+                    episode_winnings -= bet_amount
+                    bet_amount *= 2
+
+            # Increase the successive bets by 1 after each bet. 
+            successive_bets += 1
+            
+            # Add the data points into the array. 
+            y_axis = np.append(y_axis, episode_winnings)
+            matrix = np.append(matrix, y_axis,axis =0)
+        # Increase the episodes by 1 after each episode.   
+        episodes += 1    
+        print(matrix)
+        
+
+    # Setting Axis labels and limits for the graph.
+    plt.xlim(0,300)
+    plt.ylim(-256,100)
+    plt.xlabel("")
+    plt.ylabel("")
+    plt.title("")
+    plt.legend()
+    plt.show()  		    	 		 		   		 		  
 if __name__ == "__main__":  		  	   		 		  		  		  		    	 		 		   		 		  
     test_code()  		  	   		 		  		  		  		    	 		 		   		 		  
