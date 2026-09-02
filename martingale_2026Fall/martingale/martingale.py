@@ -69,9 +69,8 @@ def test_code():
     print(get_spin_result(win_prob))  # test the roulette spin  
     		  	   		 		  		  		  		    	 		 		   		 		  
     # add your code here to implement the experiments  		  	   		 		  		  		  		    	 		 		   		 		  
-    experiment_1_part_1(win_prob)
-    experiment_1_part_2(win_prob)  		
-    experiment_1_part_3(win_prob)  		
+    experiment_2_part_1(win_prob)
+    experiment_2_part_2(win_prob)
 
 def experiment_1_part_1(win_prob):
 
@@ -156,7 +155,7 @@ def experiment_1_part_2(win_prob):
             # Add the data points into the array. 
             y_axis = np.append(y_axis, episode_winnings)
         
-        # Append the completed episode's data to matrix (outside inner loop).
+        # Append the completed episode's data to matrix.
         matrix.append(y_axis)
         # Increase the episodes by 1 after each episode.   
         episodes += 1    
@@ -218,7 +217,7 @@ def experiment_1_part_3(win_prob):
             # Add the data points into the array. 
             y_axis = np.append(y_axis, episode_winnings)
         
-        # Append the completed episode's data to matrix (outside inner loop).
+        # Append the completed episode's data to matrix.
         matrix.append(y_axis)
         # Increase the episodes by 1 after each episode.   
         episodes += 1    
@@ -247,6 +246,148 @@ def experiment_1_part_3(win_prob):
     plt.legend()
     plt.show()  	
 
-	    	 		 		   		 		  
+def experiment_2_part_1(win_prob):
+    episodes = 0
+    plt.figure()
+    x_axis = np.arange(1, 1001)
+    matrix = []
+    while(episodes < 1000):
+        # Set the successive bet and episode winnings to 0 for the start of each episode.
+        successive_bets = 0
+        episode_winnings = 0
+        
+        #Set the bet amount to 1 at the start of each episode.
+        bet_amount = 1
+
+        y_axis = np.array([])
+        
+        # Loop runs till successive bets gets to 1000.
+        while(successive_bets < 1000):
+
+            # Loop runs when the winnings is less then or equal to -256.
+            if(episode_winnings <= -256):
+                episode_winnings = -256
+            # Loop runs when the winnings is less then 80.
+            elif(episode_winnings < 80):
+                
+                # Checks to see if the bet amount is greater than the absolute value of -256 minus the episode winnings. If it is then the bet amount is set to the absolute value of -256 minus the episode winnings.
+                if(bet_amount >= abs(-256-episode_winnings)):
+                    bet_amount = abs(-256-episode_winnings)
+                
+                # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
+                if(get_spin_result(win_prob)):
+                    episode_winnings += bet_amount
+                else:
+                    episode_winnings -= bet_amount
+                    bet_amount *= 2
+
+                
+            # Increase the successive bets by 1 after each bet. 
+            successive_bets += 1
+            
+            # Add the data points into the array. 
+            y_axis = np.append(y_axis, episode_winnings)
+        
+        # Append the completed episode's data to matrix.
+        matrix.append(y_axis)
+        # Increase the episodes by 1 after each episode.   
+        episodes += 1    
+    
+    # Convert matrix to numpy array for mean calculation.
+    matrix = np.array(matrix)
+    # Getting an array of the means at each successive bet for all the episodes.
+    mean = np.mean(matrix, axis = 0)
+    # Getting an array of the standard deviations at each successive bet for all the episodes.
+    std = np.std(matrix, axis = 0)
+    
+    # Getting the mean + std and mean - std for plotting.
+    mean_plus_std = mean + std
+    mean_minus_std = mean - std
+    
+    # Plotting the mean, mean + std and mean - std on the graph.
+    plt.plot(x_axis, mean, label = "Mean of 1000 Episodes")
+    plt.plot(x_axis, mean_plus_std, label = "Mean + Standard Deviation")
+    plt.plot(x_axis, mean_minus_std, label = "Mean - Standard Deviation")
+    # Setting Axis labels and limits for the graph.
+    plt.xlim(0,300)
+    plt.ylim(-256,100)
+    plt.xlabel("Number of Successive Bets")
+    plt.ylabel("Total Episode Winnings")
+    plt.title("Mean and Standard Deviation of 1000 Episodes For Experiment 2: A More Realistic Gambling Simulator  ")
+    plt.legend()
+    plt.show()  	 
+
+def experiment_2_part_2(win_prob):
+    episodes = 0
+    plt.figure()
+    x_axis = np.arange(1, 1001)
+    matrix = []
+    while(episodes < 1000):
+        # Set the successive bet and episode winnings to 0 for the start of each episode.
+        successive_bets = 0
+        episode_winnings = 0
+        
+        #Set the bet amount to 1 at the start of each episode.
+        bet_amount = 1
+
+        y_axis = np.array([])
+        
+        # Loop runs till successive bets gets to 1000.
+        while(successive_bets < 1000):
+
+            # Loop runs when the winnings is less then or equal to -256.
+            if(episode_winnings <= -256):
+                episode_winnings = -256
+
+            # Loop runs when the winnings is less then 80.
+            elif(episode_winnings < 80):
+                
+                # Checks to see if the bet amount is greater than the absolute value of -256 minus the episode winnings. If it is then the bet amount is set to the absolute value of -256 minus the episode winnings.
+                if(bet_amount >= abs(-256-episode_winnings)):
+                    bet_amount = abs(-256-episode_winnings)
+                
+                # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
+                if(get_spin_result(win_prob)):
+                    episode_winnings += bet_amount
+                else:
+                    episode_winnings -= bet_amount
+                    bet_amount *= 2
+
+                
+            # Increase the successive bets by 1 after each bet. 
+            successive_bets += 1
+            
+            # Add the data points into the array. 
+            y_axis = np.append(y_axis, episode_winnings)
+        
+        # Append the completed episode's data to matrix.
+        matrix.append(y_axis)
+        # Increase the episodes by 1 after each episode.   
+        episodes += 1    
+    
+    # Convert matrix to numpy array for mean calculation.
+    matrix = np.array(matrix)
+    # Getting an array of the means at each successive bet for all the episodes.
+    median = np.median(matrix, axis = 0)
+    # Getting an array of the standard deviations at each successive bet for all the episodes.
+    std = np.std(matrix, axis = 0)
+    
+    # Getting the mean + std and mean - std for plotting.
+    median_plus_std = median + std
+    median_minus_std = median - std
+    
+    # Plotting the mean, mean + std and mean - std on the graph.
+    plt.plot(x_axis, median, label = "Median of 1000 Episodes")
+    plt.plot(x_axis, median_plus_std, label = "Median + Standard Deviation")
+    plt.plot(x_axis, median_minus_std, label = "Median - Standard Deviation")
+    # Setting Axis labels and limits for the graph.
+    plt.xlim(0,300)
+    plt.ylim(-256,100)
+    plt.xlabel("Number of Successive Bets")
+    plt.ylabel("Total Episode Winnings")
+    plt.title("Median and Standard Deviation of 1000 Episodes For Experiment 2: A More Realistic Gambling Simulator  ")
+    plt.legend()
+    plt.show()  	 	 		 		   		 		  
+
 if __name__ == "__main__":  		  	   		 		  		  		  		    	 		 		   		 		  
     test_code()  		  	   		 		  		  		  		    	 		 		   		 		  
