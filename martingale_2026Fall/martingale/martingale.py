@@ -64,13 +64,15 @@ def test_code():
     """  		  	   		 		  		  		  		    	 		 		   		 		  
     Method to test your code  		  	   		 		  		  		  		    	 		 		   		 		  
     """  		  	   		 		  		  		  		    	 		 		   		 		  
-    win_prob = 0.60  # set appropriately to the probability of a win  		  	   		 		  		  		  		    	 		 		   		 		  
+    win_prob = 0.4737  # set appropriately to the probability of a win  		  	   		 		  		  		  		    	 		 		   		 		  
     np.random.seed(gtid())  # do this only once  		  	   		 		  		  		  		    	 		 		   		 		  
     print(get_spin_result(win_prob))  # test the roulette spin  
     		  	   		 		  		  		  		    	 		 		   		 		  
-    # add your code here to implement the experiments  		  	   		 		  		  		  		    	 		 		   		 		  
-    experiment_2_part_1(win_prob)
-    experiment_2_part_2(win_prob)
+    # add your code here to implement the experiments  		
+
+    experiment_1_part_2(win_prob)  	  
+    experiment_1_part_3(win_prob)  
+
 
 def experiment_1_part_1(win_prob):
 
@@ -97,6 +99,7 @@ def experiment_1_part_1(win_prob):
                 # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
                 if(get_spin_result(win_prob)):
                     episode_winnings += bet_amount
+                    bet_amount = 1
                 else:
                     episode_winnings -= bet_amount
                     bet_amount *= 2
@@ -127,6 +130,7 @@ def experiment_1_part_2(win_prob):
     plt.figure()
     x_axis = np.arange(1, 1001)
     matrix = []
+    count = 0
     while(episodes < 1000):
         # Set the successive bet and episode winnings to 0 for the start of each episode.
         successive_bets = 0
@@ -136,7 +140,7 @@ def experiment_1_part_2(win_prob):
         bet_amount = 1
 
         y_axis = np.array([])
-        
+  
         # Loop runs till successive bets gets to 1000.
         while(successive_bets < 1000):
             
@@ -145,6 +149,7 @@ def experiment_1_part_2(win_prob):
                 # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
                 if(get_spin_result(win_prob)):
                     episode_winnings += bet_amount
+                    bet_amount = 1
                 else:
                     episode_winnings -= bet_amount
                     bet_amount *= 2
@@ -159,8 +164,8 @@ def experiment_1_part_2(win_prob):
         matrix.append(y_axis)
         # Increase the episodes by 1 after each episode.   
         episodes += 1    
-    
-    # Convert matrix to numpy array for mean calculation.
+
+    # Need to convert for this to work.
     matrix = np.array(matrix)
     # Getting an array of the means at each successive bet for all the episodes.
     mean = np.mean(matrix, axis = 0)
@@ -182,7 +187,8 @@ def experiment_1_part_2(win_prob):
     plt.ylabel("Total Episode Winnings")
     plt.title("Mean and Standard Deviation of 1000 Episodes For Experiment 1")
     plt.legend()
-    plt.show()  	
+    plt.show()
+
 
 def experiment_1_part_3(win_prob):
     episodes = 0
@@ -207,6 +213,7 @@ def experiment_1_part_3(win_prob):
                 # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
                 if(get_spin_result(win_prob)):
                     episode_winnings += bet_amount
+                    bet_amount = 1
                 else:
                     episode_winnings -= bet_amount
                     bet_amount *= 2
@@ -222,7 +229,7 @@ def experiment_1_part_3(win_prob):
         # Increase the episodes by 1 after each episode.   
         episodes += 1    
     
-    # Convert matrix to numpy array for median calculation.
+    # Need to convert for this to work.
     matrix = np.array(matrix)
     # Getting an array of the median at each successive bet for all the episodes.
     median = np.median(matrix, axis = 0)
@@ -271,12 +278,13 @@ def experiment_2_part_1(win_prob):
             elif(episode_winnings < 80):
                 
                 # Checks to see if the bet amount is greater than the absolute value of -256 minus the episode winnings. If it is then the bet amount is set to the absolute value of -256 minus the episode winnings.
-                if(bet_amount >= abs(-256-episode_winnings)):
+                if(bet_amount > abs(-256-episode_winnings)):
                     bet_amount = abs(-256-episode_winnings)
                 
                 # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
                 if(get_spin_result(win_prob)):
                     episode_winnings += bet_amount
+                    bet_amount = 1
                 else:
                     episode_winnings -= bet_amount
                     bet_amount *= 2
@@ -293,7 +301,7 @@ def experiment_2_part_1(win_prob):
         # Increase the episodes by 1 after each episode.   
         episodes += 1    
     
-    # Convert matrix to numpy array for mean calculation.
+    # Need to convert for this to work.
     matrix = np.array(matrix)
     # Getting an array of the means at each successive bet for all the episodes.
     mean = np.mean(matrix, axis = 0)
@@ -343,12 +351,13 @@ def experiment_2_part_2(win_prob):
             elif(episode_winnings < 80):
                 
                 # Checks to see if the bet amount is greater than the absolute value of -256 minus the episode winnings. If it is then the bet amount is set to the absolute value of -256 minus the episode winnings.
-                if(bet_amount >= abs(-256-episode_winnings)):
+                if(bet_amount > abs(-256-episode_winnings)):
                     bet_amount = abs(-256-episode_winnings)
                 
                 # If our bet wins we increase the episode winnings by the bet amount. If it loses then the winnings are reduced by the bet amount and the bet amount is doubled.
                 if(get_spin_result(win_prob)):
                     episode_winnings += bet_amount
+                    bet_amount = 1
                 else:
                     episode_winnings -= bet_amount
                     bet_amount *= 2
@@ -365,7 +374,7 @@ def experiment_2_part_2(win_prob):
         # Increase the episodes by 1 after each episode.   
         episodes += 1    
     
-    # Convert matrix to numpy array for mean calculation.
+    # Need to convert for this to work.
     matrix = np.array(matrix)
     # Getting an array of the means at each successive bet for all the episodes.
     median = np.median(matrix, axis = 0)
